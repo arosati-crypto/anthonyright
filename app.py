@@ -23,7 +23,9 @@ from datetime import date
 
 # Load the CSV and add a duration column in minutes [FUNC2P] [COLUMNS]
 def load_data(filepath=None, max_minutes=180):  # [FUNC2P] – two parameters, one has a default value
-    df = pd.read_csv("https://docs.google.com/spreadsheets/d/1qSJCH2IVb3xd52RqAB_LJoeiNO5P1_yujoyzOA9F8vc/export?format=csv")
+    df = pd.read_csv(
+    "https://docs.google.com/spreadsheets/d/1qSJCH2IVb3xd52RqAB_LJoeiNO5P1_yujOyZOA9F8vc/export?format=csv&gid=1882337333"
+)
     df["duration_min"] = df["tripduration"] / 60
     df["date"] = pd.to_datetime(df["starttime"]).dt.date
     df = df[df["duration_min"] <= max_minutes]
